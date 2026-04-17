@@ -1,7 +1,11 @@
-# La lista de librerías (FastAPI, SQLAlchemy, etc.) que tu proyecto necesita para funcionar. Se instalan con pip install -r requirements.txt
-
+# Dependencias existentes
 fastapi==0.104.1
 uvicorn==0.24.0.post1
 sqlalchemy==2.0.23
 psycopg2-binary==2.9.9
 pydantic==2.5.2
+
+# Nuevas dependencias para el servicio de IA
+python-dotenv==1.0.0   # Para cargar variables de entorno
+openai==1.12.0         # Para conectarse a GPT (OpenAI)
+aiohttp==3.9.3         # Para hacer peticiones asíncronas

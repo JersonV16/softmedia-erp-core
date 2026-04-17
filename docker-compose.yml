@@ -6,7 +6,7 @@ services:
     container_name: softmedia_db
     restart: always
     env_file:
-      - .env
+      - .env                     # Lee POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB
     ports:
       - "5432:5432"
     volumes:
@@ -21,14 +21,13 @@ services:
     depends_on:
       - db
 
-  # --- NUEVO SERVIDOR DE ARCHIVOS ---
   minio:
     image: minio/minio
     container_name: softmedia_storage
     restart: always
     ports:
-      - "39000:9000" # Puerto de la API
-      - "39001:9001" # Puerto del Panel Visual
+      - "39000:9000"   # API
+      - "39001:9001"   # Panel web
     environment:
       MINIO_ROOT_USER: softmedia_admin
       MINIO_ROOT_PASSWORD: tesis_master_2026
@@ -38,4 +37,4 @@ services:
 
 volumes:
   postgres_data:
-  minio_data: # <-- No olvides agregar esto aquí abajo
+  minio_data:
