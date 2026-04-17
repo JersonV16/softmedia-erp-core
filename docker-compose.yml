@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: softmedia_db
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  adminer:
+    image: adminer
+    container_name: softmedia_db_viewer
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+  # --- NUEVO SERVIDOR DE ARCHIVOS ---
+  minio:
+    image: minio/minio
+    container_name: softmedia_storage
+    restart: always
+    ports:
+      - "39000:9000" # Puerto de la API
+      - "39001:9001" # Puerto del Panel Visual
+    environment:
+      MINIO_ROOT_USER: softmedia_admin
+      MINIO_ROOT_PASSWORD: tesis_master_2026
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+
+volumes:
+  postgres_data:
+  minio_data: # <-- No olvides agregar esto aquí abajo
